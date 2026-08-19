@@ -47,4 +47,4 @@ function sendTelegramMessage($chat_id, $message) {
         'error' => $responseData['description'] ?? 'Telegram API 发生未知错误'
     ];
 }
-echo json_encode(sendTelegramMessage('1852025558', '测试消息：如果你收到这条消息，说明 Telegram Bot 已配置成功！'));
+// echo json_encode(sendTelegramMessage('1852025558', '测试消息：如果你收到这条消息，说明 Telegram Bot 已配置成功！'));
