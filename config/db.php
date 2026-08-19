@@ -1,9 +1,9 @@
 <?php
 define('DB_HOST', 'localhost');
-define('DB_NAME', 'telegram_reminder_db');
-define('DB_USER', 'root');
-define('DB_PASS', '12345');
-define('DB_PORT', '3307'); // 可选，默认为 3306
+define('DB_NAME', 'synergy1_zhiqi_telegram_system');
+define('DB_USER', 'synergy1_yenping');
+define('DB_PASS', 'R.zb0ZwEuGZ}*fW2');
+define('DB_PORT', '3306'); // 可选，默认为 3306
 
 // 用于保护 Web 端调用的 Cron 安全密钥[cite: 1]
 define('CRON_SECURITY_KEY', 'SecureCronKey123!'); 
