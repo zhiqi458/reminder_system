@@ -16,7 +16,16 @@ header('Content-Type: application/json');
 if ($action === 'save_bot_token') {
     $token = sanitize($_POST['bot_token'] ?? '');
     if (!empty($token)) {
-        setSetting('telegram_bot_token', $token);
+        $stmt = $pdo->prepare(
+            "INSERT INTO settings (setting_key, setting_value)
+             VALUES (:key, :insert_value)
+             ON DUPLICATE KEY UPDATE setting_value = :update_value"
+        );
+        $stmt->execute([
+            ':key' => 'telegram_bot_token',
+            ':insert_value' => $token,
+            ':update_value' => $token
+        ]);
         echo json_encode(['success' => true, 'message' => 'Bot Token 保存成功！']);
     } else {
         echo json_encode(['success' => false, 'message' => 'Token 不能为空。']);
